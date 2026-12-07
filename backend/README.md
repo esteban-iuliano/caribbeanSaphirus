@@ -3,15 +3,15 @@
 Copia de respaldo del código del backend de CaribbeanSaphirus. **La versión en producción vive en Apps Script**; esta carpeta sirve para recuperar el código si se pierde o se rompe.
 
 - Proyecto Apps Script: `caribbean-saphirus` (standalone), ID `14EhF64-4xZH9d4vInpDD5jfnDiIDRNt696wBZNFq_xrqUOjZErsMWHSn`, cuenta propietaria de la Hoja de cálculo.
-- Fecha del respaldo: 2026-12-07 (implementación Versión 30).
-- Modelo del parser: `claude-sonnet-5-5`.
+- Fecha del respaldo: 2026-12-07 (implementación **Versión 31**).
+- IA desactivada desde la Versión 31: ya no hay API key en el código ni se llama a la API de Claude. El pedido se carga con el formulario.
 
 ## Archivos
 
 | Archivo | Qué es |
 |---|---|
 | `webapp_endpoint.gs` | Router de la web app (/exec), v2.7. Todas las rutas que usa el frontend. |
-| `parser_pedidos_v2.gs` | Parser de pedidos con la API de Claude. |
+| `parser_pedidos_v2.gs` | Parser de pedidos con la API de Claude. Desactivado. |
 | `mantenimiento.gs` | Funciones de mantenimiento y carga de precios. Ver funciones peligrosas. |
 | `limpiar_pedidos.gs` | Limpieza de pedidos. Destructivo. |
 | `crear_catalogo_fragancias.gs` | Crea el catálogo de fragancias. Destructivo. |
@@ -19,12 +19,11 @@ Copia de respaldo del código del backend de CaribbeanSaphirus. **La versión en
 
 No incluido a propósito: `Código.gs` (script de carga inicial de uso único, con datos personales de clientes). Está en Apps Script.
 
-## API key
+## IA desactivada (sin API key)
 
-El archivo `parser_pedidos_v2.gs` tiene un placeholder en lugar de la clave:
-`REEMPLAZAR_CON_API_KEY_(mover_a_Propiedades_del_script)`.
+`parser_pedidos_v2.gs` y la extracción de PDF de `mantenimiento.gs` quedan desactivados a propósito: si algo los llama, devuelven un mensaje claro y no se contacta a ningún servicio externo. `CONFIG.ANTHROPIC_API_KEY` está vacío.
 
-Para restaurar: cargar la clave desde el gestor de contraseñas, **nunca** commitearla al repo. Recomendado: guardarla en Propiedades del script (`CLAUDE_API_KEY`) y leerla con `PropertiesService`.
+Para reactivar el parser habría que cargar una clave nueva en Propiedades del script (`CLAUDE_API_KEY`) y leerla con `PropertiesService`. **Nunca** escribir una clave en el código ni en el repo.
 
 ## Funciones peligrosas (no ejecutar sin confirmar)
 

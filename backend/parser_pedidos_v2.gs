@@ -16,7 +16,7 @@
 // ============================================================
 
 const CONFIG = {
-  ANTHROPIC_API_KEY: 'REEMPLAZAR_CON_API_KEY_(mover_a_Propiedades_del_script)',
+  ANTHROPIC_API_KEY: '',   // IA desactivada (07/12/2026): sin clave en el codigo
   SPREADSHEET_ID:    '1rFB9oSt_h7fysTl8zrGzmGmAjzmk1LSHefs-xgz2UAw',
   MODEL:             'claude-sonnet-5-5',
   SHEET_ALIASES:     'CS_Aliases',
@@ -365,6 +365,7 @@ FORMATO DE RESPUESTA — JSON puro, sin markdown
 // ============================================================
 
 function llamarClaudeAPI(systemPrompt, userContent) {
+  if (!CONFIG.ANTHROPIC_API_KEY) { throw new Error('Parser de IA desactivado: cargar el pedido con el formulario.'); }
   const url = 'https://api.anthropic.com/v1/messages';
 
   const payload = {

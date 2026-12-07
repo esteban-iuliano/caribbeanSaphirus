@@ -692,6 +692,7 @@ function _helperExtraerExcel(archivo) {
 
 function _helperExtraerPDF(archivo) {
   var apiKey  = PropertiesService.getScriptProperties().getProperty('CLAUDE_API_KEY') || '';
+  if (!apiKey) { throw new Error('Extraccion de PDF desactivada: no hay API key configurada.'); }
   var base64  = Utilities.base64Encode(archivo.getBlob().getBytes());
   var payload = {
     model: 'claude-sonnet-5-5', max_tokens: 8000,
