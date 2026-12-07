@@ -88,9 +88,9 @@ export default function Inicio() {
         </span>
       </div>
 
-      {/* Botón nuevo pedido — ADMIN usa parser, VENDEDOR usa formulario */}
+      {/* Botón nuevo pedido — todos los roles usan el formulario (parser de IA desactivado) */}
       <button
-        onClick={() => navigate(esAdmin ? '/nuevo' : '/formulario')}
+        onClick={() => navigate('/formulario')}
         className="w-full bg-brand-700 hover:bg-brand-800 active:bg-brand-900 text-white font-semibold py-4 rounded-2xl text-lg transition-colors shadow-md"
       >
         ➕ Nuevo Pedido

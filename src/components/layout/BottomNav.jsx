@@ -6,7 +6,6 @@ import { useAuth } from '../../context/AuthContext.jsx';
 //               'ADMIN' → solo ADMIN
 const ALL_NAV_ITEMS = [
   { to: '/',            icon: '🏠', label: 'Inicio',     requiredRole: null },
-  { to: '/nuevo',       icon: '➕', label: 'Nuevo',      requiredRole: 'ADMIN' },
   { to: '/formulario',  icon: '📝', label: 'Formulario', requiredRole: null },
   { to: '/consolidado', icon: '📋', label: 'Sheru',      requiredRole: 'ADMIN' },
   { to: '/historial',   icon: '📂', label: 'Historial',  requiredRole: null },
