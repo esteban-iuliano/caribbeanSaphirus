@@ -12,7 +12,6 @@ import { useAuth } from './context/AuthContext.jsx';
 import BottomNav from './components/layout/BottomNav.jsx';
 import Header from './components/layout/Header.jsx';
 import Inicio from './screens/Inicio.jsx';
-import NuevoPedido from './screens/NuevoPedido.jsx';
 import Resultado from './screens/Resultado.jsx';
 import Consolidado from './screens/Consolidado.jsx';
 import Historial from './screens/Historial.jsx';
@@ -97,11 +96,8 @@ export default function App() {
           } />
 
           {/* ── Solo ADMIN ── */}
-          <Route path="/nuevo" element={
-            <ProtectedRoute requiredRole="ADMIN" fallback="/formulario">
-              <NuevoPedido />
-            </ProtectedRoute>
-          } />
+          {/* /nuevo (parser de IA) desactivado: redirige al formulario */}
+          <Route path="/nuevo" element={<Navigate to="/formulario" replace />} />
 
           <Route path="/consolidado" element={
             <ProtectedRoute requiredRole="ADMIN" fallback="/">
